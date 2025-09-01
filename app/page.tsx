@@ -1,12 +1,14 @@
 import { db } from "@/prisma/db";
+import Navbar from "./ui/navbar";
 import TodoList from "./ui/todo-list";
 
 export default async function Home() {
-  const todos = await db.todo.findMany();
+	const todos = await db.todo.findMany();
 
-  return (
-    <main>
-      <TodoList defaultTodos={todos} />
-    </main>
-  );
+	return (
+		<main>
+			<Navbar />
+			<TodoList defaultTodos={todos} />
+		</main>
+	);
 }
