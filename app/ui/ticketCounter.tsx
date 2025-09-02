@@ -1,6 +1,7 @@
 "use client";
 import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/16/solid";
 import { useState } from "react";
+import Calendar from "./calendar";
 
 export const TicketCounter = () => {
 	const [count, setCount] = useState(1);
@@ -10,6 +11,7 @@ export const TicketCounter = () => {
 
 	return (
 		<div>
+			<Calendar />
 			<p>Entry Ticket</p>
 			<button
 				data-cy="decrement"

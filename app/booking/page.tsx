@@ -1,3 +1,4 @@
+"use client";
 import BookingForm from "../ui/booking-form";
 import { TicketCounter } from "../ui/ticketCounter";
 
