@@ -18,3 +18,15 @@ model Todo {
   id   String @id @default(auto()) @map("_id") @db.ObjectId
   text String
 }
+
+model Booking {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  ticket     Int
+  date       DateTime
+  firstName  String
+  lastName   String
+  email      String
+  phone      String
+  totalPrice Float
+  createdAt  DateTime @default(now())
+}
