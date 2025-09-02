@@ -1,5 +1,4 @@
 import { db } from "@/prisma/db";
-import Navbar from "./ui/navbar";
 import TodoList from "./ui/todo-list";
 
 export default async function Home() {
@@ -7,7 +6,6 @@ export default async function Home() {
 
 	return (
 		<main>
-			<Navbar />
 			<TodoList defaultTodos={todos} />
 		</main>
 	);
