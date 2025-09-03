@@ -3,9 +3,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { useBooking } from "../providers/booking-provider";
 import { BookingFormData, bookingSchema } from "../utils/validation";
 
 export default function BookingForm() {
+	const { ticketCount, selectedDate, total } = useBooking();
 	const router = useRouter();
 
 	const {
@@ -16,10 +18,30 @@ export default function BookingForm() {
 		resolver: zodResolver(bookingSchema),
 	});
 
-	const onSubmit = (data: BookingFormData) => {
-		console.log("Booking data:", data);
-		// todo: save to db
-		router.push("/confirmation");
+	const onSubmit = async (data: BookingFormData) => {
+		if (!selectedDate) {
+			<p>Please select a date</p>;
+			return;
+		}
+
+		const payload = {
+			...data,
+			ticketCount,
+			date: selectedDate.toISOString(),
+			total,
+		};
+
+		const res = await fetch("/api/booking", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify(payload),
+		});
+
+		if (res.ok) {
+			router.push("/confirmation");
+		} else {
+			alert("Failed to create booking");
+		}
 	};
 
 	return (
