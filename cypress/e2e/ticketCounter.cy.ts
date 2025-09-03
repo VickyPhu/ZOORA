@@ -4,7 +4,7 @@ describe("Ticket counter", () => {
 	});
 
 	it("Should start at 1 ticket", () => {
-		cy.get('[data-cy="ticket-count"]').should("have.text", "1");
+		cy.get('[data-cy="adultTicketCount"]').should("have.text", "1");
 	});
 
 	// Increase ticket
@@ -12,7 +12,7 @@ describe("Ticket counter", () => {
 		cy.get('[data-cy="incrementAdult"]').click();
 		cy.get('[data-cy="adultTicketCount"]').should("have.text", "2");
 		cy.get('[data-cy="incrementChild"]').click();
-		cy.get('[data-cy="childTicketCount"]').should("have.text", "2");
+		cy.get('[data-cy="childTicketCount"]').should("have.text", "1");
 	});
 
 	// Decrease ticket

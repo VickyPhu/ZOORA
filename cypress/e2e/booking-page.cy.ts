@@ -63,6 +63,10 @@ describe("Booking form validation", () => {
 
 	// Go to confirmation page if all inputs are valid
 	it("Should allow to book tickets with valid inputs and go to confirmation page", () => {
+		cy.clock(new Date(2025, 0, 10).getTime());
+		cy.get(".react-datepicker__day--015").click();
+		cy.contains("Chosen date: Wednesday, Jan 15, 2025").should("exist");
+
 		cy.get('[data-cy="firstNameInput"]').type("Victoria");
 		cy.get('[data-cy="lastNameInput"]').type("Yan");
 		cy.get('[data-cy="emailInput"]').type("vicky@gmail.com");
