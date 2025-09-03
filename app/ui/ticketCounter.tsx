@@ -22,7 +22,7 @@ export const TicketCounter = () => {
 	return (
 		<div>
 			<TicketDatePicker />
-			<p>Entry Ticket {ticketCount}x</p>
+			<p>Entry Ticket x{ticketCount}</p>
 			<p>Total: ${ticketCount * pricePerTicket}</p>
 			<button
 				data-cy="decrement"
