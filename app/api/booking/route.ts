@@ -11,10 +11,19 @@ export async function POST(req: Request) {
 				lastName: body.lastName,
 				email: body.email,
 				phone: body.phone,
-				ticket: body.ticketCount,
 				date: new Date(body.date),
 				totalPrice: body.total,
+				tickets: {
+					create: body.tickets
+						.filter((t: { type: string; quantity: number }) => t.quantity > 0)
+						.map((t: { type: string; price: number; quantity: number }) => ({
+							type: t.type,
+							price: t.price,
+							quantity: t.quantity,
+						})),
+				},
 			},
+			include: { tickets: true },
 		});
 		return NextResponse.json({ booking }, { status: 201 });
 	} catch (error) {

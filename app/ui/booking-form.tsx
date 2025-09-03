@@ -7,7 +7,8 @@ import { useBooking } from "../providers/booking-provider";
 import { BookingFormData, bookingSchema } from "../utils/validation";
 
 export default function BookingForm() {
-	const { ticketCount, selectedDate, total } = useBooking();
+	const { adultTicketCount, childTicketCount, selectedDate, total } =
+		useBooking();
 	const router = useRouter();
 
 	const {
@@ -26,7 +27,10 @@ export default function BookingForm() {
 
 		const payload = {
 			...data,
-			ticketCount,
+			tickets: [
+				{ type: "adult", quantity: adultTicketCount, price: 129 },
+				{ type: "child", quantity: childTicketCount, price: 79 },
+			],
 			date: selectedDate.toISOString(),
 			total,
 		};

@@ -4,41 +4,51 @@ import { useBooking } from "../providers/booking-provider";
 import TicketDatePicker from "./ticketDatePicker";
 
 export const TicketCounter = () => {
-	const { ticketCount, setTicketCount, pricePerTicket, setTotal } =
-		useBooking();
-
-	const increment = () => {
-		const newCount = ticketCount + 1;
-		setTicketCount(newCount);
-		setTotal(newCount * pricePerTicket);
-	};
-
-	const decrement = () => {
-		const newCount = Math.max(1, ticketCount - 1);
-		setTicketCount(newCount);
-		setTotal(newCount * pricePerTicket);
-	};
+	const {
+		adultTicketCount,
+		setAdultTicketCount,
+		childTicketCount,
+		setChildTicketCount,
+		total,
+	} = useBooking();
 
 	return (
 		<div>
 			<TicketDatePicker />
-			<p>Entry Ticket x{ticketCount}</p>
-			<p>Total: ${ticketCount * pricePerTicket}</p>
+			<h2>Select Tickets</h2>
+			<p>Entry Ticket Adult x{adultTicketCount}</p>
 			<button
-				data-cy="decrement"
+				data-cy="decrementAdult"
 				className="size-6 text-gray-700"
-				onClick={decrement}
+				onClick={() => setAdultTicketCount(Math.max(1, adultTicketCount - 1))}
 			>
 				<MinusCircleIcon />
 			</button>
-			<span data-cy="ticket-count">{ticketCount}</span>
+			<span data-cy="adultTicketCount">{adultTicketCount}</span>
 			<button
-				data-cy="increment"
+				data-cy="incrementAdult"
 				className="size-6 text-gray-700"
-				onClick={increment}
+				onClick={() => setAdultTicketCount(adultTicketCount + 1)}
 			>
 				<PlusCircleIcon />
 			</button>
+			<p>Entry Ticket Child x{childTicketCount}</p>
+			<button
+				data-cy="decrementChild"
+				className="size-6 text-gray-700"
+				onClick={() => setChildTicketCount(Math.max(0, childTicketCount - 1))}
+			>
+				<MinusCircleIcon />
+			</button>
+			<span data-cy="childTicketCount">{childTicketCount}</span>
+			<button
+				data-cy="incrementChild"
+				className="size-6 text-gray-700"
+				onClick={() => setChildTicketCount(childTicketCount + 1)}
+			>
+				<PlusCircleIcon />
+			</button>
+			<p>Total: {total} SEK</p>
 		</div>
 	);
 };

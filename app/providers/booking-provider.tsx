@@ -3,33 +3,38 @@
 import { createContext, ReactNode, useContext, useState } from "react";
 
 interface BookingContextType {
-	ticketCount: number;
-	setTicketCount: (count: number) => void;
+	adultTicketCount: number;
+	setAdultTicketCount: (count: number) => void;
+	childTicketCount: number;
+	setChildTicketCount: (count: number) => void;
 	selectedDate: Date | null;
 	setSelectedDate: (date: Date | null) => void;
 	total: number;
-	setTotal: (total: number) => void;
-	pricePerTicket: number;
 }
 
 const BookingContext = createContext<BookingContextType | undefined>(undefined);
 
 export function BookingProvider({ children }: { children: ReactNode }) {
-	const [ticketCount, setTicketCount] = useState(1);
+	const [adultTicketCount, setAdultTicketCount] = useState(1);
+	const [childTicketCount, setChildTicketCount] = useState(1);
 	const [selectedDate, setSelectedDate] = useState<Date | null>(null);
-	const [total, setTotal] = useState(129);
-	const pricePerTicket = 129;
+
+	const adultTicketPrice = 129;
+	const childTicketPrice = 79;
+
+	const total =
+		adultTicketCount * adultTicketPrice + childTicketCount * childTicketPrice;
 
 	return (
 		<BookingContext.Provider
 			value={{
-				ticketCount,
-				setTicketCount,
+				adultTicketCount,
+				childTicketCount,
+				setAdultTicketCount,
+				setChildTicketCount,
 				selectedDate,
 				setSelectedDate,
 				total,
-				setTotal,
-				pricePerTicket,
 			}}
 		>
 			{children}

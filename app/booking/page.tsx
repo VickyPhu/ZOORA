@@ -5,13 +5,14 @@ import BookingForm from "../ui/booking-form";
 import { TicketCounter } from "../ui/ticketCounter";
 
 export default function BookingPage() {
-	const { setTicketCount, setSelectedDate, setTotal } = useBooking();
+	const { setAdultTicketCount, setChildTicketCount, setSelectedDate } =
+		useBooking();
 
 	useEffect(() => {
-		setTicketCount(1);
+		setAdultTicketCount(1);
+		setChildTicketCount(0);
 		setSelectedDate(null);
-		setTotal(129);
-	}, [setTicketCount, setSelectedDate, setTotal]);
+	}, [setAdultTicketCount, setChildTicketCount, setSelectedDate]);
 
 	return (
 		<main>

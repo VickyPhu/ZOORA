@@ -21,12 +21,21 @@ model Todo {
 
 model Booking {
   id         String   @id @default(auto()) @map("_id") @db.ObjectId
-  ticket     Int
-  date       DateTime
   firstName  String
   lastName   String
   email      String
   phone      String
+  tickets    Ticket[]
+  date       DateTime
   totalPrice Float
   createdAt  DateTime @default(now())
+}
+
+model Ticket {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  bookingId String  @db.ObjectId
+  booking   Booking @relation(fields: [bookingId], references: [id])
+  type      String
+  price     Float
+  quantity  Int
 }
