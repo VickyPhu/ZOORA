@@ -1,6 +1,29 @@
 import { db } from "@/prisma/db";
 import { NextResponse } from "next/server";
 
+export async function GET(req: Request) {
+	try {
+		const url = new URL(req.url);
+		const email = url.searchParams.get("email");
+
+		if (!email) {
+			return NextResponse.json({ error: "Email is required" }, { status: 400 });
+		}
+
+		const bookings = await db.booking.findMany({
+			where: { email },
+			include: { tickets: true },
+		});
+		return NextResponse.json(bookings, { status: 200 });
+	} catch (error) {
+		console.error("Booking fetch error", error);
+		return NextResponse.json(
+			{ error: "Could not fetch bookings" },
+			{ status: 500 }
+		);
+	}
+}
+
 export async function POST(req: Request) {
 	try {
 		const body = await req.json();
