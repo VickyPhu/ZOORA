@@ -46,6 +46,9 @@ export default defineConfig({
 					const { seedTodos } = await import("./prisma/seed/todo");
 					await db.todo.deleteMany();
 					await seedTodos();
+					const { seedBookings } = await import("./prisma/seed/booking");
+					await db.booking.deleteMany();
+					await seedBookings();
 
 					return null;
 				},
