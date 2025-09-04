@@ -73,7 +73,7 @@ describe("Full booking flow (MOCK)", () => {
 
 		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
 
-		cy.contains("We look forward to your visit Mock User").should("exist");
+		cy.contains("We look forward to your visit Mock User!").should("exist");
 		cy.contains("mockuser@gmail.com").should("exist");
 		cy.contains("+46701234567").should("exist");
 		cy.contains(/2\s*x\s*adult.*129/).should("exist");
