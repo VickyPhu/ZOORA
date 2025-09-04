@@ -52,7 +52,18 @@ describe("Full booking flow (MOCK)", () => {
 		cy.get('[data-cy="emailInput"]').type("mockuser@gmail.com");
 		cy.get('[data-cy="phoneInput"]').type("+46701234567");
 
+		// Open modal and check if it's displayed
 		cy.get('[data-cy="submitBooking"]').click();
+		cy.get('[data-cy="bookingModal"]').should("exist");
+		cy.get('[data-cy="bookingModal"]').within(() => {
+			cy.contains("Review Your Booking").should("exist");
+			cy.contains("Mock User").should("exist");
+			cy.contains("Adult tickets: 2").should("exist");
+			cy.contains("Child tickets: 1").should("exist");
+			cy.contains("Total: 337 SEK").should("exist");
+		});
+
+		cy.get('[data-cy="confirmBooking"]').click();
 
 		// Wait for POST
 		cy.wait("@mockBooking");

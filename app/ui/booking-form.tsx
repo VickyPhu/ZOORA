@@ -1,16 +1,14 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useBooking } from "../providers/booking-provider";
 import { BookingFormData, bookingSchema } from "../utils/validation";
+import BookingModal from "./booking-modal";
 
 export default function BookingForm() {
-	const { adultTicketCount, childTicketCount, selectedDate, total } =
-		useBooking();
-	const router = useRouter();
-
+	const { selectedDate } = useBooking();
 	const {
 		register,
 		handleSubmit,
@@ -19,81 +17,72 @@ export default function BookingForm() {
 		resolver: zodResolver(bookingSchema),
 	});
 
-	const onSubmit = async (data: BookingFormData) => {
+	const [modalOpen, setModalOpen] = useState(false);
+	const [formData, setFormData] = useState<BookingFormData | null>(null);
+
+	const onSubmit = (data: BookingFormData) => {
 		if (!selectedDate) {
-			<p>Please select a date</p>;
+			alert("Please select a date");
 			return;
 		}
-
-		const payload = {
-			...data,
-			tickets: [
-				{ type: "adult", quantity: adultTicketCount, price: 129 },
-				{ type: "child", quantity: childTicketCount, price: 79 },
-			],
-			date: selectedDate.toISOString(),
-			total,
-		};
-
-		const res = await fetch("/api/booking", {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload),
-		});
-
-		if (res.ok) {
-			const { booking } = await res.json();
-			router.push(`/confirmation?id=${booking.id}`);
-		} else {
-			alert("Failed to create booking");
-		}
+		setFormData(data);
+		setModalOpen(true);
 	};
 
 	return (
-		<form data-cy="bookingForm" onSubmit={handleSubmit(onSubmit)}>
-			<div>
-				<input
-					{...register("firstName")}
-					placeholder="First name"
-					data-cy="firstNameInput"
-				/>
-				{errors.firstName && (
-					<span data-cy="firstNameError">{errors.firstName.message}</span>
-				)}
+		<>
+			<form data-cy="bookingForm" onSubmit={handleSubmit(onSubmit)}>
+				<div>
+					<input
+						{...register("firstName")}
+						placeholder="First name"
+						data-cy="firstNameInput"
+					/>
+					{errors.firstName && (
+						<span data-cy="firstNameError">{errors.firstName.message}</span>
+					)}
 
-				<input
-					{...register("lastName")}
-					placeholder="Last name"
-					data-cy="lastNameInput"
-				/>
-				{errors.lastName && (
-					<span data-cy="lastNameError">{errors.lastName.message}</span>
-				)}
-			</div>
+					<input
+						{...register("lastName")}
+						placeholder="Last name"
+						data-cy="lastNameInput"
+					/>
+					{errors.lastName && (
+						<span data-cy="lastNameError">{errors.lastName.message}</span>
+					)}
+				</div>
 
-			<div>
-				<input
-					{...register("email")}
-					placeholder="E-mail"
-					data-cy="emailInput"
-				/>
-				{errors.email && (
-					<span data-cy="emailError">{errors.email.message}</span>
-				)}
+				<div>
+					<input
+						{...register("email")}
+						placeholder="E-mail"
+						data-cy="emailInput"
+					/>
+					{errors.email && (
+						<span data-cy="emailError">{errors.email.message}</span>
+					)}
 
-				<input
-					{...register("phone")}
-					placeholder="Phone"
-					data-cy="phoneInput"
-				/>
-				{errors.phone && (
-					<span data-cy="phoneError">{errors.phone.message}</span>
-				)}
-			</div>
+					<input
+						{...register("phone")}
+						placeholder="Phone"
+						data-cy="phoneInput"
+					/>
+					{errors.phone && (
+						<span data-cy="phoneError">{errors.phone.message}</span>
+					)}
+				</div>
 
-			<button type="submit" data-cy="submitBooking">
-				Book Tickets
-			</button>
-		</form>
+				<button type="submit" data-cy="submitBooking">
+					Book Tickets
+				</button>
+			</form>
+
+			{modalOpen && formData && (
+				<BookingModal
+					formData={formData}
+					onClose={() => setModalOpen(false)}
+				/>
+			)}
+		</>
 	);
 }

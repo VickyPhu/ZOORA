@@ -73,7 +73,11 @@ describe("Booking form validation", () => {
 		cy.get('[data-cy="emailInput"]').type("vicky@gmail.com");
 		cy.get('[data-cy="phoneInput"]').type("+46701234567");
 
+		// Modal
 		cy.get('[data-cy="submitBooking"]').click();
+		cy.get('[data-cy="bookingModal"]').should("exist");
+
+		cy.get('[data-cy="confirmBooking"]').click();
 		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
 	});
 });

@@ -24,8 +24,18 @@ describe("Booking flow (Real API)", () => {
 		cy.get('[data-cy="emailInput"]').type("realuser@gmail.com");
 		cy.get('[data-cy="phoneInput"]').type("+46701234567");
 
+		// Open modal and check if it's displayed
 		cy.get('[data-cy="submitBooking"]').click();
+		cy.get('[data-cy="bookingModal"]').should("exist");
+		cy.get('[data-cy="bookingModal"]').within(() => {
+			cy.contains("Review Your Booking").should("exist");
+			cy.contains("Real User").should("exist");
+			cy.contains("Adult tickets: 2").should("exist");
+			cy.contains("Child tickets: 1").should("exist");
+			cy.contains("Total: 337 SEK").should("exist");
+		});
 
+		cy.get('[data-cy="confirmBooking"]').click();
 		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
 
 		// Check that correct information is sent to confirmation page
