@@ -25,7 +25,7 @@ export default function TicketDatePicker() {
 
 	return (
 		<div>
-			<h2>Choose a date</h2>
+			<h2 className="font-heading text-2xl pb-2 pt-2 md:pt-4">Choose a date</h2>
 			{today && (
 				<DatePicker
 					selected={selectedDate ? new Date(selectedDate) : null}
@@ -36,7 +36,7 @@ export default function TicketDatePicker() {
 			)}
 			{selectedDate && (
 				<p>
-					Chosen date: {""}
+					<strong>Chosen date:</strong> {""}
 					<span>
 						{selectedDate.toLocaleDateString("en-US", {
 							weekday: "long",

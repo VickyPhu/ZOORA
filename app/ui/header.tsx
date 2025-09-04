@@ -19,7 +19,7 @@ export default function Header() {
 					data-cy="bookTicket"
 					className="flex items-center gap-2 w-1/3 justify-end"
 				>
-					<p className="text-lg font-medium font-body hidden sm:block">
+					<p className="text-[20px] font-semibold font-body hidden sm:block">
 						Book Tickets
 					</p>
 					<TicketIcon className="w-8 h-8 md:w-6 md:h-6" />

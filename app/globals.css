@@ -3,6 +3,7 @@
 :root {
 	--font-poppins: "Poppins", sans-serif;
 	--font-concert: "Concert One", sans-serif;
+
 	--text-color: #213725;
 }
 
@@ -14,6 +15,7 @@
 	font-family: var(--font-poppins);
 }
 
-.body {
-	background-color: var(--text-color);
+body {
+	color: var(--text-color);
+	font-family: var(--font-poppins);
 }
