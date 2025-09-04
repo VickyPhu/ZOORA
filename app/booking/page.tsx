@@ -17,9 +17,11 @@ export default function BookingPage() {
 	return (
 		<main>
 			<div className="bg-[#F4FFE4] p-6 mt-8 rounded-xl">
-			<h1 className="font-heading text-2xl text-center md:text-4xl">Book Your Tickets to ZOORA Safari Park</h1>
-			<TicketCounter />
-			<BookingForm />
+				<h1 className="font-heading text-2xl text-center md:text-4xl">
+					Book Your Tickets to ZOORA Safari Park
+				</h1>
+				<TicketCounter />
+				<BookingForm />
 			</div>
 		</main>
 	);
