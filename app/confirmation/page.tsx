@@ -40,33 +40,50 @@ export default function ConfirmationPage() {
 	}
 
 	return (
-		<main>
-			<h1>
-				We look forward to your visit {booking.firstName} {booking.lastName}
-			</h1>
-			<h2>Booking Information</h2>
-			<p>E-mail: {booking.email}</p>
-			<p>Phone number: {booking.phone}</p>
+		<main className="flex justify-center">
+			<div className="bg-[#F4FFE4] p-8 mt-8 rounded-xl">
+				<h1 className="font-heading text-3xl text-center md:text-4xl">
+					We look forward to your visit {booking.firstName} {booking.lastName}!
+				</h1>
+				<div className="flex flex-col gap-2">
+					<h2 className="font-heading text-2xl mt-4">Booking Information</h2>
+					<p>
+						<strong>E-mail:</strong> {booking.email}
+					</p>
+					<p>
+						<strong>Phone number:</strong> {booking.phone}
+					</p>
+				</div>
 
-			<h2>Tickets</h2>
-			<p>
-				Date: {""}{" "}
-				{new Date(booking.date).toLocaleDateString("en-US", {
-					weekday: "long",
-					year: "numeric",
-					month: "short",
-					day: "numeric",
-				})}
-			</p>
-			<ul>
-				{booking.tickets?.map((t) => (
-					<li key={t.id}>
-						{t.quantity} x {t.type} ({t.price} SEK/ticket)
-					</li>
-				))}
-			</ul>
-			<p>Total: {booking.totalPrice} SEK</p>
-			<Link href="/">Back to Home</Link>
+				<div className="flex flex-col gap-2">
+					<h2 className="font-heading text-2xl mt-4">Tickets</h2>
+					<p>
+						<strong>Date:</strong> {""}{" "}
+						{new Date(booking.date).toLocaleDateString("en-US", {
+							weekday: "long",
+							year: "numeric",
+							month: "short",
+							day: "numeric",
+						})}
+					</p>
+					<ul>
+						{booking.tickets?.map((t) => (
+							<li key={t.id}>
+								{t.quantity} x {t.type} ({t.price} SEK/ticket)
+							</li>
+						))}
+					</ul>
+					<p className="mb-6">
+						<strong>Total:</strong> {booking.totalPrice} SEK
+					</p>
+				</div>
+				<Link
+					href="/"
+					className="bg-[#e1b89d] py-2 px-4 rounded cursor-pointer hover:bg-[#eec4a7] transition"
+				>
+					Back to Home
+				</Link>
+			</div>
 		</main>
 	);
 }
