@@ -30,8 +30,8 @@ describe("Booking flow (Real API)", () => {
 		cy.get('[data-cy="bookingModal"]').within(() => {
 			cy.contains("Review Your Booking").should("exist");
 			cy.contains("Real User").should("exist");
-			cy.contains("Adult tickets: 2").should("exist");
-			cy.contains("Child tickets: 1").should("exist");
+			cy.contains("Entry Ticket Adult: x2").should("exist");
+			cy.contains("Entry Ticket Child: x1").should("exist");
 			cy.contains("Total: 337 SEK").should("exist");
 		});
 
