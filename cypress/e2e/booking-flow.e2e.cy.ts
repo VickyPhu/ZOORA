@@ -29,11 +29,11 @@ describe("Booking flow (Real API)", () => {
 		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
 
 		// Check that correct information is sent to confirmation page
-		cy.contains("We look forward to your visit Real User");
-		cy.contains("realuser@gmail.com");
-		cy.contains("+46701234567");
-		cy.contains("adult");
-		cy.contains("child");
+		cy.contains("We look forward to your visit Real User").should("exist");
+		cy.contains("realuser@gmail.com").should("exist");
+		cy.contains("+46701234567").should("exist");
+		cy.contains(/2\s*x\s*adult.*129/).should("exist");
+		cy.contains(/1\s*x\s*child.*79/).should("exist");
 
 		// Check with API that the information is correct
 		cy.request<Booking[]>("/api/booking?email=realuser@gmail.com").then(
