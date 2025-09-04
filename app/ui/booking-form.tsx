@@ -114,7 +114,7 @@ export default function BookingForm() {
 					<button
 						type="submit"
 						data-cy="submitBooking"
-						className="bg-[#e1b89d] py-2 px-4 rounded "
+						className="bg-[#e1b89d] py-2 px-4 rounded cursor-pointer hover:bg-[#eec4a7] transition"
 					>
 						Book Tickets
 					</button>

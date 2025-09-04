@@ -41,39 +41,68 @@ export default function BookingModal({ formData, onClose }: Props) {
 	};
 
 	return (
-		<>
-			<div data-cy="bookingModal">
-				<div>
-					<h2>Review Your Booking</h2>
-					<div>
-						<p>
-							Name: {formData.firstName} {formData.lastName}
-						</p>
-						<p>Email: {formData.email}</p>
-						<p>Phone: {formData.phone}</p>
-						<p>
-							Date: {""}{" "}
-							{selectedDate?.toLocaleDateString("en-us", {
-								weekday: "long",
-								year: "numeric",
-								month: "short",
-								day: "numeric",
-							})}
-						</p>
-						<div>
-							<p>Adult tickets: {adultTicketCount}</p>
-							<p>Child tickets: {childTicketCount}</p>
-							<p>Total: {total} SEK</p>
-						</div>
-						<div>
-							<button onClick={onClose}>Cancel</button>
-							<button onClick={handleConfirm} data-cy="confirmBooking">
-								Purchase Tickets
-							</button>
-						</div>
-					</div>
+		<div
+			className="fixed inset-0 flex items-center justify-center z-50 p-4"
+			style={{ backgroundColor: "rgba(0, 0, 0, 0.88)" }}
+		>
+			{/* Modal */}
+			<div
+				className="bg-[#F4FFE4] rounded-xl p-6 w-full max-w-md"
+				data-cy="bookingModal"
+			>
+				<h2 className="text-2xl font-heading mb-4 text-center">
+					Review Your Booking
+				</h2>
+
+				<div className="space-y-2">
+					<p>
+						<strong>Name:</strong> {formData.firstName} {formData.lastName}
+					</p>
+					<p>
+						<strong>Email:</strong> {formData.email}
+					</p>
+					<p>
+						<strong>Phone:</strong> {formData.phone}
+					</p>
+					<p>
+						<strong>Date:</strong>{" "}
+						{selectedDate?.toLocaleDateString("en-us", {
+							weekday: "long",
+							year: "numeric",
+							month: "short",
+							day: "numeric",
+						})}
+					</p>
+				</div>
+
+				<div className="mt-4 space-y-1">
+					<p>
+						<strong>Entry Ticket Adult:</strong> x{adultTicketCount}
+					</p>
+					<p>
+						<strong>Entry Ticket Child:</strong> x{childTicketCount}
+					</p>
+					<p className="mt-6">
+						<strong>Total:</strong> {total} SEK
+					</p>
+				</div>
+
+				<div className="mt-6 flex justify-between">
+					<button
+						onClick={onClose}
+						className="bg-[#e1b89d] py-2 px-4 rounded cursor-pointer hover:bg-[#eec4a7] transition"
+					>
+						Cancel
+					</button>
+					<button
+						onClick={handleConfirm}
+						data-cy="confirmBooking"
+						className="bg-[#e1b89d] py-2 px-4 rounded cursor-pointer hover:bg-[#eec4a7] transition"
+					>
+						Purchase Tickets
+					</button>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 }
