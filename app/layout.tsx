@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Concert_One, Poppins } from "next/font/google";
 import "./globals.css";
 import { BookingProvider } from "./providers/booking-provider";
+import Footer from "./ui/footer";
 import Navbar from "./ui/header";
 
 const concertOne = Concert_One({
@@ -28,10 +29,11 @@ export default function RootLayout({
 }>) {
 	return (
 		<html lang="en" className={`${poppins.variable} ${concertOne.variable}`}>
-			<body className="min-h-screen bg-[#DAE4CA] font-sans">
+			<body className="min-h-screen bg-[#DAE4CA]">
 				<BookingProvider>
 					<Navbar />
-					<main className="max-w-4xl mx-auto p-4">{children}</main>
+					<main className="max-w-5xl mx-auto p-4">{children}</main>
+					<Footer />
 				</BookingProvider>
 			</body>
 		</html>

@@ -1,12 +1,11 @@
-import { db } from "@/prisma/db";
-import TodoList from "./ui/todo-list";
+import { mockedInfo } from "./data";
+import { CardList } from "./ui/card-list";
 
 export default async function Home() {
-	const todos = await db.todo.findMany();
-
 	return (
 		<main>
-			<TodoList defaultTodos={todos} />
+			<h1 className="font-heading text-5xl text-center p-4">ZOORAS Animals</h1>
+			<CardList items={mockedInfo} />
 		</main>
 	);
 }
