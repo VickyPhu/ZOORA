@@ -1,4 +1,4 @@
-describe("Flow to book tickets", () => {
+describe("Go to booking page", () => {
 	it("should go to booking page when clicking on book tickets link", () => {
 		cy.visit("/");
 
@@ -65,6 +65,7 @@ describe("Booking form validation", () => {
 	it("Should allow to book tickets with valid inputs and go to confirmation page", () => {
 		cy.clock(new Date(2025, 0, 10).getTime());
 		cy.get(".react-datepicker__day--015").click();
+		cy.tick(500);
 		cy.contains("Chosen date: Wednesday, Jan 15, 2025").should("exist");
 
 		cy.get('[data-cy="firstNameInput"]').type("Victoria");
@@ -73,6 +74,6 @@ describe("Booking form validation", () => {
 		cy.get('[data-cy="phoneInput"]').type("+46701234567");
 
 		cy.get('[data-cy="submitBooking"]').click();
-		cy.url().should("include", "/confirmation");
+		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
 	});
 });
