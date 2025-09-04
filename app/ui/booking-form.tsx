@@ -31,58 +31,102 @@ export default function BookingForm() {
 
 	return (
 		<>
-			<form data-cy="bookingForm" onSubmit={handleSubmit(onSubmit)}>
-				<div>
-					<input
-						{...register("firstName")}
-						placeholder="First name"
-						data-cy="firstNameInput"
+			<div className="flex justify-center mt-10 mb-6">
+				<form
+					data-cy="bookingForm"
+					onSubmit={handleSubmit(onSubmit)}
+					className="w-full max-w-lg space-y-6 p-6 rounded-xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.3)] flex flex-col items-center"
+				>
+					<h2 className="text-center font-heading text-2xl">
+						Contact Information
+					</h2>
+					<div className="flex gap-4">
+						<div className="flex flex-col w-full">
+							<input
+								{...register("firstName")}
+								placeholder="First name"
+								data-cy="firstNameInput"
+								className="w-full p-2 border rounded bg-[#fafafa]"
+							/>
+							{errors.firstName && (
+								<span
+									data-cy="firstNameError"
+									className="text-red-700 text-sm mt-1"
+								>
+									{errors.firstName.message}
+								</span>
+							)}
+						</div>
+						<div className="flex flex-col w-full">
+							<input
+								{...register("lastName")}
+								placeholder="Last name"
+								data-cy="lastNameInput"
+								className="w-full p-2 border rounded bg-[#fafafa]"
+							/>
+							{errors.lastName && (
+								<span
+									data-cy="lastNameError"
+									className="text-red-700 text-sm mt-1"
+								>
+									{errors.lastName.message}
+								</span>
+							)}
+						</div>
+					</div>
+
+					<div className="flex gap-4">
+						<div className="flex flex-col w-full">
+							<input
+								{...register("email")}
+								placeholder="E-mail"
+								data-cy="emailInput"
+								className="w-full p-2 border rounded bg-[#fafafa]"
+							/>
+							{errors.email && (
+								<span
+									data-cy="emailError"
+									className="text-red-700 text-sm mt-1"
+								>
+									{errors.email.message}
+								</span>
+							)}
+						</div>
+
+						<div className="flex flex-col w-full">
+							<input
+								{...register("phone")}
+								placeholder="Phone"
+								data-cy="phoneInput"
+								className="w-full p-2 border rounded bg-[#fafafa]"
+							/>
+							{errors.phone && (
+								<span
+									data-cy="phoneError"
+									className="text-red-700 text-sm mt-1"
+								>
+									{errors.phone.message}
+								</span>
+							)}
+						</div>
+					</div>
+
+					<button
+						type="submit"
+						data-cy="submitBooking"
+						className="bg-[#e1b89d] py-2 px-4 rounded "
+					>
+						Book Tickets
+					</button>
+				</form>
+
+				{modalOpen && formData && (
+					<BookingModal
+						formData={formData}
+						onClose={() => setModalOpen(false)}
 					/>
-					{errors.firstName && (
-						<span data-cy="firstNameError">{errors.firstName.message}</span>
-					)}
-
-					<input
-						{...register("lastName")}
-						placeholder="Last name"
-						data-cy="lastNameInput"
-					/>
-					{errors.lastName && (
-						<span data-cy="lastNameError">{errors.lastName.message}</span>
-					)}
-				</div>
-
-				<div>
-					<input
-						{...register("email")}
-						placeholder="E-mail"
-						data-cy="emailInput"
-					/>
-					{errors.email && (
-						<span data-cy="emailError">{errors.email.message}</span>
-					)}
-
-					<input
-						{...register("phone")}
-						placeholder="Phone"
-						data-cy="phoneInput"
-					/>
-					{errors.phone && (
-						<span data-cy="phoneError">{errors.phone.message}</span>
-					)}
-				</div>
-
-				<button type="submit" data-cy="submitBooking">
-					Book Tickets
-				</button>
-			</form>
-
-			{modalOpen && formData && (
-				<BookingModal
-					formData={formData}
-					onClose={() => setModalOpen(false)}
-				/>
-			)}
+				)}
+			</div>
 		</>
 	);
 }
