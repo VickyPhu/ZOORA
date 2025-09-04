@@ -26,7 +26,14 @@ describe("Booking flow (Real API)", () => {
 
 		cy.get('[data-cy="submitBooking"]').click();
 
-		cy.url().should("include", "/confirmation");
+		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
+
+		// Check that correct information is sent to confirmation page
+		cy.contains("We look forward to your visit Real User");
+		cy.contains("realuser@gmail.com");
+		cy.contains("+46701234567");
+		cy.contains("adult");
+		cy.contains("child");
 
 		// Check with API that the information is correct
 		cy.request<Booking[]>("/api/booking?email=realuser@gmail.com").then(

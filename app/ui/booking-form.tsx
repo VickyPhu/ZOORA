@@ -42,7 +42,8 @@ export default function BookingForm() {
 		});
 
 		if (res.ok) {
-			router.push("/confirmation");
+			const { booking } = await res.json();
+			router.push(`/confirmation?id=${booking.id}`);
 		} else {
 			alert("Failed to create booking");
 		}
