@@ -59,7 +59,7 @@ export default function ConfirmationPage() {
 				})}
 			</p>
 			<ul>
-				{booking.tickets.map((t) => (
+				{booking.tickets?.map((t) => (
 					<li key={t.id}>
 						{t.quantity} x {t.type} ({t.price} SEK/ticket)
 					</li>

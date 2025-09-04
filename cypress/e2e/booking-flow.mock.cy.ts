@@ -13,14 +13,32 @@ describe("Full booking flow (MOCK)", () => {
 					email: "mockuser@gmail.com",
 					phone: "+46701234567",
 					tickets: [
-						{ type: "adult", price: 129, quantity: 2 },
-						{ type: "child", price: 79, quantity: 1 },
+						{ id: "t1", type: "adult", price: 129, quantity: 2 },
+						{ id: "t2", type: "child", price: 79, quantity: 1 },
 					],
 					date: "2025-01-15T00:00:00.000Z",
-					totalPrice: "337",
+					totalPrice: 337,
 				},
 			},
 		}).as("mockBooking");
+
+		// Mock API for GET /api/booking/:id
+		cy.intercept("GET", "/api/booking/mock-booking-123", {
+			statusCode: 200,
+			body: {
+				id: "mock-booking-123",
+				firstName: "Mock",
+				lastName: "User",
+				email: "mockuser@gmail.com",
+				phone: "+46701234567",
+				tickets: [
+					{ id: "t1", type: "adult", price: 129, quantity: 2 },
+					{ id: "t2", type: "child", price: 79, quantity: 1 },
+				],
+				date: "2025-01-15T00:00:00.000Z",
+				totalPrice: 337,
+			},
+		}).as("mockBookingGet");
 	});
 
 	it("Should be able to book both adult and child tickets (MOCK)", () => {
@@ -36,9 +54,18 @@ describe("Full booking flow (MOCK)", () => {
 
 		cy.get('[data-cy="submitBooking"]').click();
 
-        // Wait on the mocked answer
+		// Wait for POST
 		cy.wait("@mockBooking");
 
-		cy.url().should("include", "/confirmation");
+		// Wait for GET in confirmation page
+		cy.wait("@mockBookingGet");
+
+		cy.url().should("match", /\/confirmation\?id=[\w\d]+/);
+
+		cy.contains("We look forward to your visit Mock User").should("exist");
+		cy.contains("mockuser@gmail.com").should("exist");
+		cy.contains("+46701234567").should("exist");
+		cy.contains(/2\s*x\s*adult.*129/).should("exist");
+		cy.contains(/1\s*x\s*child.*79/).should("exist");
 	});
 });
