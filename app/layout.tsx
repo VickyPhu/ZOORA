@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Concert_One, Poppins } from "next/font/google";
 import "./globals.css";
 import { BookingProvider } from "./providers/booking-provider";
-import Navbar from "./ui/navbar";
+import Navbar from "./ui/header";
 
 const concertOne = Concert_One({
 	subsets: ["latin"],
