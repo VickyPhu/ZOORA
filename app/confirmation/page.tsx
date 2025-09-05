@@ -45,6 +45,9 @@ export default function ConfirmationPage() {
 				<h1 className="font-heading text-3xl text-center md:text-4xl">
 					We look forward to your visit {booking.firstName} {booking.lastName}!
 				</h1>
+				<p className="text-2xl text-center mt-2">
+					The Tickets will be sent to your Email
+				</p>
 				<div className="flex flex-col gap-2">
 					<h2 className="font-heading text-2xl mt-4">Booking Information</h2>
 					<p>
