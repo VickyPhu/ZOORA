@@ -18,11 +18,12 @@ export const TicketCounter = () => {
 			<div className="flex-col">
 				<div>
 					<h2 className="font-heading text-2xl pt-2 pb-1 md:pt-4">Prices</h2>
+					<p className="mb-2">Free for children under 5</p>
 					<p>
 						<strong>Adult:</strong> 129 SEK
 					</p>
 					<p>
-						<strong>Child:</strong> 79 SEK
+						<strong>Child (5-15):</strong> 79 SEK
 					</p>
 				</div>
 				<h2 className="font-heading text-2xl pt-2 md:pt-4">Select Tickets</h2>
