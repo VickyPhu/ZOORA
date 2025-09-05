@@ -1,12 +1,35 @@
-# NextJS + Cypress boilerplate
+# ZOORA Safari Park 🐯
 
-## Kom igång
+En webbapplikation där besökare kan boka biljetter till **Zoora Safari Park** och samtidigt upptäcka roliga fakta om djuren och deras aktiviteter under dagen.
 
-1. Lägg till atlas url till din databas i `.env` filen
-2. Kör `npm install` för att installera dependencies
-3. Publicera databasen med `npm run push`
-4. Seeda sedan databasen med `npm run seed`
-5. Starta utvecklingsservern med `npm run dev`
-6. Öppna en ny terminal och kör `npm test`
+Projektet är byggt med **Next.js, React, TailwindCSS, Prisma och Cypress**
 
-Nu borde du vara reda att skriva nya tester och bygga ut din app.
+## Funktioner
+
+- Visa djurkort med bilder, fakta och aktuella aktiviteter.
+- Boka biljetter genom att välja datum och antal biljetter (vuxna/barn).
+- Fyll i personuppgifter och få en sammanfattning i en modal.
+- Bekräfta bokning → skickas till en **bekräftelsesida**.
+- E2E-tester med Cypress:
+  - Testar hela användarflödet.
+  - Använder `cy.intercept` för att mocka API-anrop.
+  - Stöd för test-databas via MongoDB Memory Server.
+
+## Installation
+
+1. Klona repot: ``bash
+   git clone <repo-url>
+
+2. Kör `npm install` för att installera alla paket.
+
+## Utveckling
+
+Kör `npm run dev` för att starta utvecklingsservern.
+
+## Testning
+
+Kör `npm test` för att köra Cypress-testerna.
+
+## Databasen
+För att publicera databasen kör `npm run push`
+För att seeda databasen kör `npm run seed`
