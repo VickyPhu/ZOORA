@@ -1,9 +1,7 @@
 import { db } from "../db";
 import { seedBookings } from "./booking";
-import { seedTodos } from "./todo";
 
 async function main() {
-	await seedTodos();
 	await seedBookings();
 }
 
